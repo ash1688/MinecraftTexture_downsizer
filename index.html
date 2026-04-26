@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Minecraft Texture Downsizer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Minecraft Texture Downsizer</h1>
+    <p class="sub">1k source &rarr; 16 / 32 / 64 px textures, with grid editor and border for atlas padding.</p>
+  </header>
+
+  <section id="import-section">
+    <h2>1. Import</h2>
+    <div id="dropzone" class="dropzone">
+      <p>Drop a PNG here, or</p>
+      <label class="btn">
+        <input type="file" id="file-input" accept="image/*" hidden />
+        Choose file
+      </label>
+      <p class="meta" id="source-meta">No image loaded</p>
+    </div>
+  </section>
+
+  <section id="downsize-section" hidden>
+    <h2>2. Downsize</h2>
+    <div class="tiles">
+      <div class="tile" data-size="16">
+        <div class="preview-wrap"><canvas class="preview" width="16" height="16"></canvas></div>
+        <div class="tile-label">16 &times; 16</div>
+        <div class="tile-actions">
+          <button class="btn" data-action="download">Download PNG</button>
+          <button class="btn" data-action="edit">Edit in grid</button>
+        </div>
+      </div>
+      <div class="tile" data-size="32">
+        <div class="preview-wrap"><canvas class="preview" width="32" height="32"></canvas></div>
+        <div class="tile-label">32 &times; 32</div>
+        <div class="tile-actions">
+          <button class="btn" data-action="download">Download PNG</button>
+          <button class="btn" data-action="edit">Edit in grid</button>
+        </div>
+      </div>
+      <div class="tile" data-size="64">
+        <div class="preview-wrap"><canvas class="preview" width="64" height="64"></canvas></div>
+        <div class="tile-label">64 &times; 64</div>
+        <div class="tile-actions">
+          <button class="btn" data-action="download">Download PNG</button>
+          <button class="btn" data-action="edit">Edit in grid</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="editor-section" hidden>
+    <h2>3. Grid editor</h2>
+    <div class="editor-layout">
+      <div class="canvas-wrap">
+        <canvas id="editor-canvas"></canvas>
+      </div>
+      <aside class="controls">
+        <div class="control-row">
+          <label for="thickness">Border thickness (px)</label>
+          <input type="number" id="thickness" min="0" max="16" step="1" value="1" />
+        </div>
+
+        <fieldset class="control-row">
+          <legend>Border mode</legend>
+          <label><input type="radio" name="mode" value="bleed" checked /> Edge bleed</label>
+          <label><input type="radio" name="mode" value="solid" /> Solid color</label>
+          <label><input type="radio" name="mode" value="transparent" /> Transparent</label>
+        </fieldset>
+
+        <div class="control-row">
+          <label for="color">Border color</label>
+          <input type="color" id="color" value="#ff00ff" disabled />
+        </div>
+
+        <div class="control-row">
+          <label><input type="checkbox" id="show-grid" checked /> Show grid</label>
+        </div>
+
+        <div class="control-row">
+          <label><input type="checkbox" id="trim-alpha" checked /> Trim transparent edges</label>
+        </div>
+
+        <div class="control-row">
+          <label for="trim-threshold">Trim threshold (alpha 0-255)</label>
+          <input type="number" id="trim-threshold" min="1" max="255" step="1" value="128" />
+        </div>
+
+        <div class="control-row">
+          <label for="content-size">Content size (px)</label>
+          <input type="number" id="content-size" min="1" step="1" value="16" />
+        </div>
+
+        <div class="control-row">
+          <p class="meta" id="output-dims">&mdash;</p>
+        </div>
+
+        <div class="control-row actions">
+          <button class="btn primary" id="save-btn">Save PNG</button>
+          <button class="btn" id="close-editor">Back</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

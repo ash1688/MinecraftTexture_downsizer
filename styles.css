@@ -1,0 +1,156 @@
+:root {
+  --bg: #14171c;
+  --panel: #1d2128;
+  --panel-2: #262b34;
+  --border: #333a45;
+  --text: #e6e8eb;
+  --muted: #8b919c;
+  --accent: #5aa9ff;
+  --accent-fg: #0a1422;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+header {
+  padding: 24px 32px 8px;
+}
+header h1 { margin: 0 0 4px; font-size: 20px; }
+header .sub { margin: 0; color: var(--muted); }
+
+section {
+  padding: 16px 32px 24px;
+  border-top: 1px solid var(--border);
+}
+section h2 { margin: 0 0 12px; font-size: 15px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.dropzone {
+  background: var(--panel);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 32px;
+  text-align: center;
+}
+.dropzone.drag { border-color: var(--accent); background: var(--panel-2); }
+.dropzone p { margin: 4px 0; }
+.dropzone .meta { color: var(--muted); font-size: 12px; margin-top: 12px; }
+
+.btn {
+  display: inline-block;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.1); }
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.tile {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.preview-wrap {
+  width: 256px;
+  height: 256px;
+  background:
+    linear-gradient(45deg, #2a2f38 25%, transparent 25%),
+    linear-gradient(-45deg, #2a2f38 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #2a2f38 75%),
+    linear-gradient(-45deg, transparent 75%, #2a2f38 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.preview {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.tile-label { color: var(--muted); }
+.tile-actions { display: flex; gap: 8px; }
+
+.editor-layout {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 16px;
+}
+.canvas-wrap {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 540px;
+}
+#editor-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  max-width: 100%;
+  max-height: 70vh;
+  background:
+    linear-gradient(45deg, #2a2f38 25%, transparent 25%),
+    linear-gradient(-45deg, #2a2f38 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #2a2f38 75%),
+    linear-gradient(-45deg, transparent 75%, #2a2f38 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.controls {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.control-row { display: flex; flex-direction: column; gap: 6px; }
+.control-row.actions { flex-direction: row; gap: 8px; }
+.control-row label { color: var(--muted); font-size: 12px; }
+fieldset.control-row {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 0;
+}
+fieldset legend { color: var(--muted); font-size: 12px; padding: 0 4px; }
+fieldset label { display: flex; gap: 6px; align-items: center; color: var(--text); font-size: 13px; padding: 2px 0; }
+input[type="number"], input[type="color"] {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 6px;
+  font: inherit;
+}
+input[type="color"] { padding: 0; height: 28px; width: 56px; }
+
+.meta { color: var(--muted); font-size: 12px; margin: 0; }
